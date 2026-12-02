@@ -10,8 +10,9 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - `src/http/middleware/` — Application middleware (including `HandleInertiaRequests`).
 - `src/models/` — Database models and factories.
 - `src/config/` — Application configuration structs.
-- `src/console/` — Console commands.
-- `src/events/` & `src/listeners/` — Application events and listeners.
+- `src/console/` — Console commands and the task schedule.
+- `src/jobs/` — Queued jobs (e.g. the daily due-soon digest).
+- `src/mail.rs` & `resources/views/mail/` — Mailables and their MiniJinja views.
 - `database/migrations/` — SQL migrations.
 - `resources/js/pages/` — Inertia React page components.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).

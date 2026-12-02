@@ -1,0 +1,30 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>Hi {{ name }},</h1>
+    <p>These tasks are due today or tomorrow:</p>
+
+    {% call mail.table() %}
+        <table>
+            <thead>
+                <tr>
+                    <th align="left">Task</th>
+                    <th align="left">Project</th>
+                    <th align="left">Due</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td><a href="{{ task.url }}">{{ task.title }}</a></td>
+                        <td>{{ task.project }}</td>
+                        <td>{{ task.due_on }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endcall %}
+
+    {{ mail.button("Open your dashboard", dashboard_url) }}
+{% endblock %}

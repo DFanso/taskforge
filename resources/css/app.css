@@ -6,9 +6,82 @@
 @source not '../../storage';
 @source not '../../target';
 
-@theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+:root {
+    --paper: #f4f6f8;
+    --surface: #ffffff;
+    --ink: #18212c;
+    --steel: #5a6878;
+    --rule: #d9e0e6;
+    --quench: #0e7a70;
+    --quench-ink: #ffffff;
+    --ember: #c2410c;
+    --amber: #b7791f;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #10161d;
+        --surface: #18212c;
+        --ink: #e6ebf0;
+        --steel: #94a2b1;
+        --rule: #2b3643;
+        --quench: #3cb8aa;
+        --quench-ink: #062320;
+        --ember: #f07a45;
+        --amber: #e2a845;
+    }
+}
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-steel: var(--steel);
+    --color-rule: var(--rule);
+    --color-quench: var(--quench);
+    --color-quench-ink: var(--quench-ink);
+    --color-ember: var(--ember);
+    --color-amber: var(--amber);
+
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'IBM Plex Sans Condensed', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-paper font-sans text-ink;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--quench);
+        outline-offset: 2px;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-60;
+}
+
+@utility btn-primary {
+    @apply btn bg-quench text-quench-ink hover:bg-quench/90;
+}
+
+@utility btn-quiet {
+    @apply btn border border-rule bg-surface text-ink hover:border-steel/60;
+}
+
+@utility btn-danger {
+    @apply btn border border-ember/40 bg-surface text-ember hover:bg-ember/10;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-sm font-medium;
+}
+
+@utility field-input {
+    @apply block w-full rounded-md border border-rule bg-surface px-3 py-2 text-sm text-ink placeholder:text-steel/70 focus:border-quench focus:outline-none;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-sm text-ember;
 }

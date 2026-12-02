@@ -1,73 +1,89 @@
-import { useEffect, useRef, useState } from 'react';
+import { Head, Link } from '@inertiajs/react';
 
-import laravel from '../../images/laravel.svg';
-import sky from '../../images/sky.webp';
+import Wordmark from '@/components/Wordmark';
+import { priorityStripe } from '@/components/PriorityMark';
+import type { Priority } from '@/types';
 
-interface Props {
-    laravelVersion: string;
-}
+const preview: { column: string; tasks: { title: string; priority: Priority; note: string }[] }[] = [
+    {
+        column: 'To do',
+        tasks: [
+            { title: 'Write launch announcement', priority: 'high', note: 'Due today' },
+            { title: 'Draft pricing page copy', priority: 'medium', note: 'Due Friday' },
+        ],
+    },
+    {
+        column: 'In progress',
+        tasks: [{ title: 'Set up uptime monitoring', priority: 'medium', note: '2 comments' }],
+    },
+    {
+        column: 'Done',
+        tasks: [{ title: 'Pick a domain name', priority: 'low', note: 'Finished Monday' }],
+    },
+];
 
-const docs = 'https://laravel.com/rust/docs';
-
-export default function Welcome({ laravelVersion }: Props) {
+export default function Welcome() {
     return (
         <>
-            <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
-                <Terrain />
+            <Head title="Plan projects on a board" />
 
-                <footer className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-4">
-                    <img
-                        src={laravel}
-                        alt="Laravel"
-                        title={`Laravel for Rust v${laravelVersion}`}
-                        className="h-6 w-auto opacity-65"
-                    />
-                    <a
-                        href={docs}
-                        target="_blank"
-                        className="font-medium text-zinc-450 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
+            <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 sm:px-6">
+                <header className="flex items-center justify-between py-5">
+                    <Wordmark />
+                    <Link href="/login" className="text-sm font-medium text-steel hover:text-ink">
+                        Log in
+                    </Link>
+                </header>
+
+                <main className="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[1.1fr_1fr]">
+                    <section>
+                        <h1 className="font-display text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.88] font-bold tracking-[-0.03em]">
+                            Task
+                            <br />
+                            Forge
+                        </h1>
+                        <p className="mt-8 max-w-md text-lg leading-relaxed text-steel">
+                            Give every project its own board, see what's due this week at a glance, and get a morning
+                            email before deadlines slip.
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Link href="/register" className="btn-primary px-5 py-2.5">
+                                Create an account
+                            </Link>
+                            <Link href="/login" className="btn-quiet px-5 py-2.5">
+                                Log in
+                            </Link>
+                        </div>
+                    </section>
+
+                    <section
+                        aria-label="Example project board"
+                        className="grid gap-3 rounded-xl border border-rule bg-surface p-4 sm:grid-cols-3"
                     >
-                        Documentation
-                    </a>
-                </footer>
+                        {preview.map((column) => (
+                            <div key={column.column} className="rounded-lg bg-paper p-3">
+                                <h2 className="mb-3 text-sm font-semibold">
+                                    {column.column}{' '}
+                                    <span className="font-normal text-steel">{column.tasks.length}</span>
+                                </h2>
+                                <ul className="grid gap-2">
+                                    {column.tasks.map((task) => (
+                                        <li
+                                            key={task.title}
+                                            className={`rounded-md border border-l-4 border-rule bg-surface p-2.5 ${priorityStripe[task.priority]}`}
+                                        >
+                                            <p className="text-sm leading-snug font-medium">{task.title}</p>
+                                            <p className="mt-1 text-xs text-steel">{task.note}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </section>
+                </main>
+
+                <footer className="py-6 text-xs text-steel">Built with Laravel for Rust.</footer>
             </div>
-        </>
-    );
-}
-
-/** Draws the WebGPU terrain, keeping the sky image for browsers without WebGPU. */
-function Terrain() {
-    const canvas = useRef<HTMLCanvasElement>(null);
-    const [rendering, setRendering] = useState(false);
-
-    useEffect(() => {
-        let stop: (() => void) | undefined;
-        let cancelled = false;
-
-        import('../welcome/terrain')
-            .then(({ renderTerrain }) => renderTerrain(canvas.current!))
-            .then((dispose) => {
-                if (cancelled) return dispose();
-                stop = dispose;
-                setRendering(true);
-            })
-            .catch(() => undefined);
-
-        return () => {
-            cancelled = true;
-            stop?.();
-        };
-    }, []);
-
-    return (
-        <>
-            {!rendering && (
-                <div
-                    className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20"
-                    style={{ backgroundImage: `url(${sky})` }}
-                />
-            )}
-            <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
         </>
     );
 }
